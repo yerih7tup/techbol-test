@@ -1,7 +1,8 @@
 package com.techbol.test.domain.repository
 
 import com.techbol.test.domain.User
+import kotlinx.coroutines.flow.Flow
 
 interface UserRepository {
-    suspend fun getUsers(): List<User>
+    fun getUsers(): Flow<List<User>>
 }
