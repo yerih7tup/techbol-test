@@ -23,14 +23,25 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.techbol.test.ui.taskitem.TaskItemScreen
+import com.techbol.test.ui.task.TaskItemScreen
 
 @Composable
 fun MainNavigation() {
     val navController = rememberNavController()
 
-    NavHost(navController = navController, startDestination = "main") {
-        composable("main") { TaskItemScreen(modifier = Modifier.padding(16.dp)) }
-        // TODO: Add more destinations
+    NavHost(navController = navController, startDestination = Screen.TaskListScreen.route) {
+        composable(Screen.TaskListScreen.route) {
+            TaskItemScreen(
+                modifier = Modifier.padding(16.dp)
+                // TODO: Si la pantalla de la lista necesita navegar a otra, 
+                // puedes pasar el navController como parámetro aquí.
+                // onTaskClick = { navController.navigate(Screen.TaskDetailScreen.createRoute(it.id)) }
+            )
+        }
+        // Aquí puedes agregar más destinos de la misma manera
+        // composable(Screen.TaskDetailScreen.route) { backStackEntry ->
+        //     val taskId = backStackEntry.arguments?.getString("taskId")
+        //     // TaskDetailScreen(taskId = taskId)
+        // }
     }
 }
