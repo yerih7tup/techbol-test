@@ -17,6 +17,9 @@
 package com.techbol.test.ui.task
 
 
+import com.techbol.test.domain.User
+import com.techbol.test.domain.repository.UserRepository
+import com.techbol.test.domain.usecase.GetUsersUseCase
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -24,7 +27,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Test
-import com.techbol.test.data.TaskItemRepository
 
 /**
  * Example local unit test, which will execute on the development machine (host).
@@ -34,26 +36,19 @@ import com.techbol.test.data.TaskItemRepository
 @OptIn(ExperimentalCoroutinesApi::class) // TODO: Remove when stable
 class TaskItemViewModelTest {
     @Test
-    fun uiState_initiallyLoading() = runTest {
-        val viewModel = TaskItemViewModel(FakeTaskItemRepository())
+    fun `UI state initially loading`() = runTest {
+        val viewModel = TaskItemViewModel(GetUsersUseCase(FakeUserRepository()))
         assertEquals(viewModel.uiState.first(), TaskItemUiState.Loading)
     }
 
     @Test
-    fun uiState_onItemSaved_isDisplayed() = runTest {
-        val viewModel = TaskItemViewModel(FakeTaskItemRepository())
+    fun `UI state on item saved is displayed`() = runTest {
+        val viewModel = TaskItemViewModel(GetUsersUseCase(FakeUserRepository()))
         assertEquals(viewModel.uiState.first(), TaskItemUiState.Loading)
     }
 }
 
-private class FakeTaskItemRepository : TaskItemRepository {
-
-    private val data = mutableListOf<String>()
-
-    override val taskItems: Flow<List<String>>
-        get() = flow { emit(data.toList()) }
-
-    override suspend fun add(name: String) {
-        data.add(0, name)
-    }
+private class FakeUserRepository : UserRepository {
+    override fun getUsers(): Flow<List<User>> = flow { emit(emptyList()) }
+    override fun getUserById(userId: String): Flow<User> = flow { emit(User("", "", "", "", "", "", "")) }
 }

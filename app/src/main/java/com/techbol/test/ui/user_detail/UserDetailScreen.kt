@@ -1,6 +1,7 @@
 package com.techbol.test.ui.user_detail
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -55,15 +56,18 @@ fun UserDetailScreen(
                 }
                 is TaskItemUiState.Success -> {
                     val user = state.data.firstOrNull()
-                    if (user != null) {
-                        Text(text = "User: ${user.name}")
-                    } else {
-                        Text(text = "User not found")
-                    }
+                    user?.let {
+                        Column {
+                            Text(text = "User: ${user.name}")
+                            Text(text = "Email: ${user.email}")
+                            Text(text = "City: ${user.city}")
+                            Text(text = "Phone: ${user.phone}")
+                            Text(text = "Company: ${user.company}")
+                            Text(text = "Website: ${user.website}")
+                        }
+                    } ?: Text(text = "User not found")
                 }
-                is TaskItemUiState.Error -> {
-                    Text(text = "Error: ${state.throwable.message}")
-                }
+                is TaskItemUiState.Error -> { Text(text = "Error: ${state.throwable.message}") }
             }
         }
     }

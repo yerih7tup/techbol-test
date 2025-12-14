@@ -1,16 +1,16 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest13411033494826129096.xml:2:13-83
-INJECTED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest13411033494826129096.xml:2:13-83
+ADDED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest9376605967896097445.xml:2:13-83
+INJECTED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest9376605967896097445.xml:2:13-83
 	package
-		INJECTED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest13411033494826129096.xml
+		INJECTED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest9376605967896097445.xml
 	xmlns:android
-		ADDED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest13411033494826129096.xml:2:23-81
+		ADDED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest9376605967896097445.xml:2:23-81
 uses-sdk
-INJECTED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest13411033494826129096.xml reason: use-sdk injection requested
-INJECTED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest13411033494826129096.xml
-INJECTED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest13411033494826129096.xml
+INJECTED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest9376605967896097445.xml reason: use-sdk injection requested
+INJECTED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest9376605967896097445.xml
+INJECTED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest9376605967896097445.xml
 	android:targetSdkVersion
-		INJECTED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest13411033494826129096.xml
+		INJECTED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest9376605967896097445.xml
 	android:minSdkVersion
-		INJECTED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest13411033494826129096.xml
+		INJECTED from C:\trabajo\repositorios\Techbol\test\data\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest9376605967896097445.xml

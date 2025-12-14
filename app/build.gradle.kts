@@ -124,6 +124,9 @@ dependencies {
     // Local tests: jUnit, coroutines, Android runner
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.mockk.android)
+    testImplementation(libs.androidx.compose.ui.test.junit4)
 
     // Instrumented tests: jUnit rules and runners
 
