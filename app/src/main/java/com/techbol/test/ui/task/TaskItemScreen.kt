@@ -1,21 +1,6 @@
-/*
- * Copyright (C) 2022 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.techbol.test.ui.task
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,7 +11,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -38,23 +26,45 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.techbol.test.domain.User
 import com.techbol.test.ui.theme.MyApplicationTheme
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TaskItemScreen(modifier: Modifier = Modifier, viewModel: TaskItemViewModel = hiltViewModel()) {
+fun TaskItemScreen(
+    modifier: Modifier = Modifier,
+    viewModel: TaskItemViewModel = hiltViewModel(),
+    onItemClicked: (String) -> Unit
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    when (val state = uiState) {
-        is TaskItemUiState.Loading -> {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
+    Scaffold(
+        topBar = {
+            TopAppBar(title = { Text("Tasks") })
+        },
+        modifier = modifier
+    ) { paddingValues ->
+        when (val state = uiState) {
+            is TaskItemUiState.Loading -> {
+                Box(
+                    modifier = Modifier.fillMaxSize().padding(paddingValues),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
             }
-        }
-        is TaskItemUiState.Error -> {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(text = "Error: ${state.throwable.message}")
+            is TaskItemUiState.Error -> {
+                Box(
+                    modifier = Modifier.fillMaxSize().padding(paddingValues),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(text = "Error: ${state.throwable.message}")
+                }
             }
-        }
-        is TaskItemUiState.Success -> {
-            UserList(users = state.data, modifier = modifier)
+            is TaskItemUiState.Success -> {
+                UserList(
+                    users = state.data, 
+                    modifier = Modifier.padding(paddingValues), 
+                    onItemClicked = onItemClicked
+                )
+            }
         }
     }
 }
@@ -62,24 +72,26 @@ fun TaskItemScreen(modifier: Modifier = Modifier, viewModel: TaskItemViewModel =
 @Composable
 internal fun UserList(
     users: List<User>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onItemClicked: (String)->Unit,
 ) {
     LazyColumn(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         items(users) { user ->
-            UserItem(user = user)
+            UserItem(user = user, onItemClicked = onItemClicked)
         }
     }
 }
 
 @Composable
-fun UserItem(user: User) {
+fun UserItem(user: User, onItemClicked: (String)->Unit) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp)
+            .clickable { onItemClicked(user.id) }
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(text = "Name: ${user.name}")
@@ -98,6 +110,6 @@ private fun DefaultPreview() {
         User("2", "Jane Smith", "jane.smith@example.com", "", "", "", "")
     )
     MyApplicationTheme {
-        UserList(users = mockUsers)
+        UserList(users = mockUsers, onItemClicked = {})
     }
 }

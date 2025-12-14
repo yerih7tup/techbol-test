@@ -21,7 +21,13 @@ class UserRepositoryImpl @Inject constructor(
     override fun getUsers(): Flow<List<User>> {
         return userDao.getUsers()
             .map { entities -> entities.map { it.toDomain() } }
-            .onEach { refreshUsers() } // Lanza la actualización en segundo plano
+            .onEach { refreshUsers() } 
+    }
+
+    override fun getUserById(userId: String): Flow<User> {
+        return userDao.getUserById(userId)
+            .map { it.toDomain() }
+            .onEach { refreshUser(userId) }
     }
 
     private suspend fun refreshUsers() {
@@ -30,8 +36,15 @@ class UserRepositoryImpl @Inject constructor(
             val userEntities = remoteUsers.map { it.toEntity() }
             userDao.insertUsers(userEntities)
         } catch (e: Exception) {
-            // La llamada a la API falló, no hacemos nada.
-            // El Flow continuará emitiendo los datos locales existentes.
+            e.printStackTrace()
+        }
+    }
+
+    private suspend fun refreshUser(userId: String) {
+        try {
+            val remoteUser = apiService.getUserById(userId)
+            userDao.insertUser(remoteUser.toEntity())
+        } catch (e: Exception) {
             e.printStackTrace()
         }
     }
